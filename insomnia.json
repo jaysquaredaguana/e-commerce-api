@@ -409,6 +409,69 @@
       "settingRebuildPath": true,
       "settingFollowRedirects": "global",
       "_type": "request"
+    },
+    {
+      "_id": "req_get_all_products",
+      "parentId": "wrk_capstone",
+      "modified": 1735500000000,
+      "created": 1735500000000,
+      "url": "http://localhost:8080/products",
+      "name": "Get All Products (Unfiltered - 200)",
+      "description": "Returns all products including non-featured rows",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -5,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_get_filtered_products",
+      "parentId": "wrk_capstone",
+      "modified": 1735500000000,
+      "created": 1735500000000,
+      "url": "http://localhost:8080/products?cat=1&minPrice=10&maxPrice=600&subCategory=Black",
+      "name": "Get Filtered Products (Search - 200)",
+      "description": "Returns products matching category, price range, and subcategory filters",
+      "method": "GET",
+      "body": {},
+      "parameters": [
+        {
+          "name": "cat",
+          "value": "1"
+        },
+        {
+          "name": "minPrice",
+          "value": "10"
+        },
+        {
+          "name": "maxPrice",
+          "value": "600"
+        },
+        {
+          "name": "subCategory",
+          "value": "Black"
+        }
+      ],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -2,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
     }
   ]
 }
