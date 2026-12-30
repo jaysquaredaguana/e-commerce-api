@@ -29,3 +29,4 @@ build/
 
 ### VS Code ###
 .vscode/
+src/main/resources/application.propertiessrc/main/resources/application.properties
