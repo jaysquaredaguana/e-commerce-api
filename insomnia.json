@@ -1,0 +1,414 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-12-29T00:00:00.000Z",
+  "__export_source": "insomnia.desktop.app:v2023.5.8",
+  "resources": [
+    {
+      "_id": "wrk_capstone",
+      "parentId": null,
+      "modified": 1735500000000,
+      "created": 1735500000000,
+      "name": "Capstone API - Categories",
+      "description": "Insomnia collection for Categories CRUD and authorization",
+      "scope": "collection",
+      "_type": "workspace"
+    },
+    {
+      "_id": "req_login_admin",
+      "parentId": "wrk_capstone",
+      "modified": 1735500000000,
+      "created": 1735500000000,
+      "url": "http://localhost:8080/login",
+      "name": "Login (Admin)",
+      "description": "Authenticate as admin to get bearer token",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -100,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_login_user",
+      "parentId": "wrk_capstone",
+      "modified": 1735500000000,
+      "created": 1735500000000,
+      "url": "http://localhost:8080/login",
+      "name": "Login (User)",
+      "description": "Authenticate as regular user (ROLE_USER) for 403 testing",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"username\": \"user\",\n  \"password\": \"user123\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -90,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_get_all_categories",
+      "parentId": "wrk_capstone",
+      "modified": 1735500000000,
+      "created": 1735500000000,
+      "url": "http://localhost:8080/categories",
+      "name": "Get All Categories (Public - 200)",
+      "description": "Returns all categories without authentication",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -80,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_get_category_by_id",
+      "parentId": "wrk_capstone",
+      "modified": 1735500000000,
+      "created": 1735500000000,
+      "url": "http://localhost:8080/categories/1",
+      "name": "Get Category by ID (Public - 200)",
+      "description": "Returns category 1",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -70,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_get_category_not_found",
+      "parentId": "wrk_capstone",
+      "modified": 1735500000000,
+      "created": 1735500000000,
+      "url": "http://localhost:8080/categories/9999",
+      "name": "Get Category by ID (Public - 404)",
+      "description": "Returns 404 when category does not exist",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -65,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_get_category_products",
+      "parentId": "wrk_capstone",
+      "modified": 1735500000000,
+      "created": 1735500000000,
+      "url": "http://localhost:8080/categories/1/products",
+      "name": "Get Category Products (Public - 200)",
+      "description": "Returns products in category 1",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -60,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_get_category_products_404",
+      "parentId": "wrk_capstone",
+      "modified": 1735500000000,
+      "created": 1735500000000,
+      "url": "http://localhost:8080/categories/9999/products",
+      "name": "Get Category Products (Public - 404)",
+      "description": "Returns 404 when category does not exist",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -55,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_create_category_admin",
+      "parentId": "wrk_capstone",
+      "modified": 1735500000000,
+      "created": 1735500000000,
+      "url": "http://localhost:8080/categories",
+      "name": "Create Category (Admin - 201)",
+      "description": "Creates a new category with ROLE_ADMIN",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Sports & Outdoors\",\n  \"description\": \"Equipment and apparel for sports and outdoor activities.\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_admin', '$.token', 'no-fallback', 60 %}"
+      },
+      "metaSortKey": -50,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_create_category_403",
+      "parentId": "wrk_capstone",
+      "modified": 1735500000000,
+      "created": 1735500000000,
+      "url": "http://localhost:8080/categories",
+      "name": "Create Category (User - 403)",
+      "description": "Attempts to create category with ROLE_USER (expects 403 Forbidden)",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Unauthorized Category\",\n  \"description\": \"Should fail\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_user', '$.token', 'no-fallback', 60 %}"
+      },
+      "metaSortKey": -45,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_create_category_401",
+      "parentId": "wrk_capstone",
+      "modified": 1735500000000,
+      "created": 1735500000000,
+      "url": "http://localhost:8080/categories",
+      "name": "Create Category (Unauthenticated - 401)",
+      "description": "Attempts to create category without token (expects 401 Unauthorized)",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"No Auth Category\",\n  \"description\": \"Should fail\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -40,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_update_category_admin",
+      "parentId": "wrk_capstone",
+      "modified": 1735500000000,
+      "created": 1735500000000,
+      "url": "http://localhost:8080/categories/1",
+      "name": "Update Category (Admin - 200)",
+      "description": "Updates category 1 with ROLE_ADMIN",
+      "method": "PUT",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Electronics & Tech\",\n  \"description\": \"Updated description for electronics.\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_admin', '$.token', 'no-fallback', 60 %}"
+      },
+      "metaSortKey": -35,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_update_category_404",
+      "parentId": "wrk_capstone",
+      "modified": 1735500000000,
+      "created": 1735500000000,
+      "url": "http://localhost:8080/categories/9999",
+      "name": "Update Category (Admin - 404)",
+      "description": "Attempts to update non-existent category (expects 404)",
+      "method": "PUT",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Nonexistent\",\n  \"description\": \"Does not exist\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_admin', '$.token', 'no-fallback', 60 %}"
+      },
+      "metaSortKey": -30,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_delete_category_admin",
+      "parentId": "wrk_capstone",
+      "modified": 1735500000000,
+      "created": 1735500000000,
+      "url": "http://localhost:8080/categories/3",
+      "name": "Delete Category (Admin - 204)",
+      "description": "Deletes category 3 with ROLE_ADMIN",
+      "method": "DELETE",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_admin', '$.token', 'no-fallback', 60 %}"
+      },
+      "metaSortKey": -20,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_delete_category_404",
+      "parentId": "wrk_capstone",
+      "modified": 1735500000000,
+      "created": 1735500000000,
+      "url": "http://localhost:8080/categories/9999",
+      "name": "Delete Category (Admin - 404)",
+      "description": "Attempts to delete non-existent category (expects 404)",
+      "method": "DELETE",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_admin', '$.token', 'no-fallback', 60 %}"
+      },
+      "metaSortKey": -10,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    }
+  ]
+}
