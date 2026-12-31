@@ -472,6 +472,63 @@
       "settingRebuildPath": true,
       "settingFollowRedirects": "global",
       "_type": "request"
+    },
+    {
+      "_id": "req_update_product_admin",
+      "parentId": "wrk_capstone",
+      "modified": 1735500000000,
+      "created": 1735500000000,
+      "url": "http://localhost:8080/products/1",
+      "name": "Update Product Stock & Fields (Admin - 200)",
+      "description": "Updates product 1 stock and other editable fields with ROLE_ADMIN",
+      "method": "PUT",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Smartphone Updated\",\n  \"price\": 549.99,\n  \"categoryId\": 1,\n  \"description\": \"Updated smartphone with modified stock\",\n  \"subCategory\": \"Black\",\n  \"stock\": 120,\n  \"isFeatured\": true,\n  \"imageUrl\": \"phone-updated.jpg\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{% response 'body', 'req_login_admin', '$.token', 'no-fallback', 60 %}"
+      },
+      "metaSortKey": -1,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_get_product_by_id",
+      "parentId": "wrk_capstone",
+      "modified": 1735500000000,
+      "created": 1735500000000,
+      "url": "http://localhost:8080/products/1",
+      "name": "Get Product by ID (Verify Stock - 200)",
+      "description": "Retrieves product 1 to verify updated stock and fields persisted",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 0,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
     }
   ]
 }
