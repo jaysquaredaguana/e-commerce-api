@@ -45,6 +45,12 @@ public class ProductsController
         return product;
     }
 
+    /**
+     * Creates a new product. Restricted to ROLE_ADMIN.
+     *
+     * @param product the product payload to create
+     * @return 201 CREATED containing the saved Product
+     */
     @PostMapping()
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Product> addProduct(@RequestBody Product product)
@@ -53,20 +59,37 @@ public class ProductsController
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
 
+    /**
+     * Updates an existing product by ID, including stock and other editable fields. Restricted to ROLE_ADMIN.
+     *
+     * @param id      the ID of the product to update
+     * @param product the updated product fields
+     * @return the updated Product
+     * @throws ResponseStatusException with 404 NOT_FOUND if the product does not exist
+     */
     @PutMapping("{id}")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     public Product updateProduct(@PathVariable int id, @RequestBody Product product)
     {
+        // Return 404 before attempting an update on a missing ID
         if (productService.getById(id) == null)
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
 
         return productService.update(id, product);
     }
 
+    /**
+     * Deletes a product by ID. Restricted to ROLE_ADMIN.
+     *
+     * @param id the ID of the product to delete
+     * @return 204 NO_CONTENT on successful deletion
+     * @throws ResponseStatusException with 404 NOT_FOUND if the product does not exist
+     */
     @DeleteMapping("{id}")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Void> deleteProduct(@PathVariable int id)
     {
+        // Return 404 before attempting to delete a non-existent product
         if (productService.getById(id) == null)
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
 

@@ -1,6 +1,7 @@
 package org.yearup.models;
 
 import jakarta.persistence.*;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.math.BigDecimal;
 
@@ -32,6 +33,7 @@ public class Product
     private int stock;
 
     @Column(name = "featured")
+    @JsonProperty("featured")
     private boolean isFeatured;
 
     @Column(name = "image_url")
