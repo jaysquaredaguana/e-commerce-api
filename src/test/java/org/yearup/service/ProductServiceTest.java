@@ -8,8 +8,10 @@ import org.yearup.repository.ProductRepository;
 import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -97,5 +99,26 @@ class ProductServiceTest
         List<Product> results = productService.search(null, new BigDecimal("500.00"), null, null);
 
         assertEquals(0, results.size());
+    }
+
+    @Test
+    void update_shouldPersistAllEditableFieldsIncludingStock()
+    {
+        Product existing = new Product(1, "Old Name", new BigDecimal("10.00"), 1, "Old Desc", "Old Sub", 10, false, "old.jpg");
+        Product updateInfo = new Product(1, "New Name", new BigDecimal("20.00"), 2, "New Desc", "New Sub", 25, true, "new.jpg");
+
+        when(productRepository.findById(1)).thenReturn(Optional.of(existing));
+        when(productRepository.save(any(Product.class))).thenAnswer(invocation -> invocation.getArgument(0));
+
+        Product result = productService.update(1, updateInfo);
+
+        assertEquals("New Name", result.getName());
+        assertEquals(new BigDecimal("20.00"), result.getPrice());
+        assertEquals(2, result.getCategoryId());
+        assertEquals("New Desc", result.getDescription());
+        assertEquals("New Sub", result.getSubCategory());
+        assertEquals(25, result.getStock());
+        assertEquals(true, result.isFeatured());
+        assertEquals("new.jpg", result.getImageUrl());
     }
 }
