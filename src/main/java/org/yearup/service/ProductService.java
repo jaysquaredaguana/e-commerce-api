@@ -80,7 +80,8 @@ public class ProductService
 
     /**
      * Updates an existing product's information.
-     * Copies the supplied product fields onto the existing entity before saving.
+     * Copies all editable fields (name, price, categoryId, description, subCategory, stock, featured, imageUrl)
+     * onto the existing entity before saving.
      *
      * @param productId the ID of the product to update
      * @param product   the updated product fields
@@ -92,11 +93,13 @@ public class ProductService
         // Fetch existing entity first so its identity is preserved
         Product existing = productRepository.findById(productId).orElseThrow();
 
+        // Update all editable product fields including stock
         existing.setName(product.getName());
         existing.setPrice(product.getPrice());
         existing.setCategoryId(product.getCategoryId());
         existing.setDescription(product.getDescription());
         existing.setSubCategory(product.getSubCategory());
+        existing.setStock(product.getStock());
         existing.setFeatured(product.isFeatured());
         existing.setImageUrl(product.getImageUrl());
 
