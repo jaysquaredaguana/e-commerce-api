@@ -1,8 +1,8 @@
 # EasyShop REST API
 
-EasyShop is a sample online store backed by a REST API built with Java and Spring Boot. The API runs locally at `http://localhost:8080`; this repository does not specify a deployed store domain.
+EasyShop is a sample online store backed by a REST API built with Java and Spring Boot. The API runs locally at `http://localhost:8080`.
 
-I built this API as my solo capstone project for Java Academy. The project started with capstone starter code. My work focused on completing, fixing and testing the required product and category features.
+I built this API as my solo capstone project for Java Academy. The project started with capstone starter code. My work focused on completing, fixing, and testing the required product and category features.
 
 ## What it does
 
@@ -39,21 +39,33 @@ The API includes starter code for shopping carts and profiles, but those feature
 `ProductService.update` loads the existing product, copies the editable values from the request and saves that same entity:
 
 ```java
-public Product update(int productId, Product product)
-{
-    Product existing = productRepository.findById(productId).orElseThrow();
+    /**
+     * Updates an existing product's information.
+     * Copies all editable fields (name, price, categoryId, description, subCategory, stock, featured, imageUrl)
+     * onto the existing entity before saving.
+     *
+     * @param productId the ID of the product to update
+     * @param product   the updated product fields
+     * @return the persisted Product entity
+     * @throws java.util.NoSuchElementException if no product exists with the given ID
+     */
+    public Product update(int productId, Product product)
+    {
+        // Fetch existing entity first so its identity is preserved
+        Product existing = productRepository.findById(productId).orElseThrow();
 
-    existing.setName(product.getName());
-    existing.setPrice(product.getPrice());
-    existing.setCategoryId(product.getCategoryId());
-    existing.setDescription(product.getDescription());
-    existing.setSubCategory(product.getSubCategory());
-    existing.setStock(product.getStock());
-    existing.setFeatured(product.isFeatured());
-    existing.setImageUrl(product.getImageUrl());
+        // Update all editable product fields including stock
+        existing.setName(product.getName());
+        existing.setPrice(product.getPrice());
+        existing.setCategoryId(product.getCategoryId());
+        existing.setDescription(product.getDescription());
+        existing.setSubCategory(product.getSubCategory());
+        existing.setStock(product.getStock());
+        existing.setFeatured(product.isFeatured());
+        existing.setImageUrl(product.getImageUrl());
 
-    return productRepository.save(existing);
-}
+        return productRepository.save(existing);
+    }
 ```
 
 Why it is designed this way:
@@ -220,11 +232,11 @@ e-commerce-api/
 └── README.md
 ```
 
-There is no `src/main/resources/application.properties` in the repository. The only `application.properties` is the test resource shown above.
+The `application.properties` is the test resource shown above.
 
 ### Class diagrams
 
-Green marks the added test classes, yellow marks the product and category classes changed for the capstone work, and gray marks starter application classes. The current code has no newly added production classes.
+Green marks the added test classes, yellow marks the product and category classes changed for the capstone work, and gray marks starter application classes.
 
 **Request and test flow**
 
